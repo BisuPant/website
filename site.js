@@ -1,0 +1,98 @@
+const el=id=>document.getElementById(id);
+const menu=el('menu'),nav=el('nav'),query=el('query'),year=el('year');
+function toggle(open){
+ nav.classList.toggle('show',open);
+ menu.setAttribute('aria-expanded',open);
+ menu.textContent=open?'Close ×':'Menu ☰';
+}
+menu.onclick=()=>toggle(!nav.classList.contains('show'));
+nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+function reveal(){
+ const node=el(location.hash.slice(1));
+ if(node?.tagName==='DETAILS')node.open=true;
+}
+window.addEventListener('hashchange',reveal);
+reveal();
+for(const y of new Set(papers.map(p=>p[1]).sort().reverse()))year.add(new Option(y,y));
+let limit=5;
+function render(reset=true){
+ if(reset)limit=5;
+ const words=query.value.trim().toLowerCase().split(/\s+/);
+ const list=papers.filter(([id,y,title,authors])=>(!year.value||y===year.value)&&words.every(w=>(title+' '+authors).toLowerCase().includes(w)));
+ el('count').textContent=list.length?'Showing '+Math.min(limit,list.length)+' of '+list.length+' articles · February 2026 archive':'No matches. Try a shorter term or reset filters.';
+ el('more').hidden=limit>=list.length;
+ el('results').replaceChildren(...list.slice(0,limit).map(([id,y,title,names])=>{
+ const a=document.createElement('a');
+ a.className='cite';
+ a.innerHTML='<span></span><div></div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>';
+ a.firstChild.textContent=y+(id===111?' · Accepted':'');
+ const body=a.children[1];
+ const heading=document.createElement('strong');
+ heading.textContent=title;
+ const authors=document.createElement('small');
+ authors.textContent=names;
+ body.append(heading,authors);
+
+ a.href='https://scholar.google.com/scholar?q='+encodeURIComponent('Bishweshwar Pant '+title.split(/[.:]/)[0].slice(0,125));
+ a.title='Find article on Google Scholar';
+ return a;
+ }));
+}
+query.oninput=year.onchange=()=>render();
+el('more').onclick=()=>{limit+=10;render(false)};
+function filter(term){
+ query.value=term;year.value='';render();
+}
+el('clear').onclick=()=>{filter('');query.focus()};
+document.querySelectorAll('[data-term]').forEach(b=>b.onclick=()=>{
+ filter(b.dataset.term);location.hash='publications';el('publications').scrollIntoView();
+});
+render();
+// Draw three conceptual materials studies, with deterministic geometry.
+document.querySelectorAll('canvas').forEach((canvas,k)=>{
+ canvas.width=900;canvas.height=440;
+ const c=canvas.getContext('2d');
+ let seed=125;
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647;
+ const color=['#53b2fa','#48e1db','#c6a3ff'][k];
+ const g=c.createRadialGradient(550,220,0,450,220,520);
+ g.addColorStop(0,color+'66');g.addColorStop(1,'#031327');
+ c.fillStyle=g;c.fillRect(0,0,900,440);
+ function particle(x,y,r,shade){
+ const grad=c.createRadialGradient(x-r*.32,y-r*.47,0,x,y,r);
+ ['#fff',shade,'#0c263a',shade].forEach((v,i)=>grad.addColorStop([0,.26,.86,1][i],v));
+ c.fillStyle=grad;c.beginPath();c.arc(x,y,r,0,7);c.fill()
+ }
+ if(k===0){
+ for(let l=0;l<3;l++){
+ for(let i=0;i<18;i++)for(let j=0;j<28;j++){
+ let x=40*j-90+i*9,y=130*l+13*i+50*Math.sin(x/160+i/9)-90;
+ c.globalAlpha=(.28+i/26);
+ c.strokeStyle=color;c.lineWidth=2;c.beginPath();c.moveTo(x,y);c.lineTo(x+40,y+12*Math.cos(x/160+i/9));c.lineTo(x+49,y+17+12*Math.cos(x/160+i/9));c.stroke();
+ particle(x,y,5+i/4,color);
+ if(rand()<.045)particle(x,y-30,15,'#ffb34d');
+ }}
+ }else if(k===1){
+ for(let i=0;i<120;i++){
+ c.globalAlpha=.15+i/150;c.strokeStyle=color;c.lineWidth=1.5;c.beginPath();
+ for(let x=0;x<910;x+=3)c.lineTo(x,265+i*1.65+70*Math.sin(x/140+i*.019)+25*Math.sin(x/60+i*.02));
+ c.stroke();
+ }
+ for(let i=0;i<55;i++){
+ c.globalAlpha=.3+rand()*.7;
+ particle(rand()*900,rand()*370,rand()**4*35+3,color)
+ }
+ c.globalAlpha=1;particle(460,145,83,color);particle(388,192,44,'#ffd08e');particle(533,201,44,'#ffd08e');
+ }else{
+ for(let i=0;i<80;i++){
+ c.globalAlpha=.1+i/90;
+ const y=rand()*920-220,z=rand()*920-220;
+ for(let j=0;j<4;j++){
+ c.beginPath();c.moveTo(-10,y+j*2);c.bezierCurveTo(380,y-220+j*2,500,z+130+j*2,920,z+j*2);
+ c.lineWidth=[14,9,5,2][j];c.strokeStyle=['#140f30','#766db1',color,'#ede5ff'][j];c.stroke()
+ }
+ if(i%3===0)particle(450,(y+z)/2-32,rand()*20+6,'#ffd49b')
+ }
+ }
+});
