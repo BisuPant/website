@@ -129,40 +129,44 @@ if(el('journal')){
  el('journal').oninput=findJournal;
  findJournal();
 }
-if(el('playback')){
- const slides=[...document.querySelectorAll('.frames img')];
+const film=document.querySelector('.frames');
+if(film){
+ const slides=[...film.querySelectorAll('img')];
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const playback=el('playback');
- let playing=!motion.matches, current=0, timer;
+ let current=0, timer, paused=false, visible=true;
  function schedule(){
-  clearTimeout(timer);
-  if(playing&&!document.hidden)timer=setTimeout(()=>show(1),5000);
+  clearInterval(timer);
+  if(paused||motion.matches||document.hidden||!visible)return;
+  timer=setInterval(()=>{
+   const next=(current+1)%slides.length;
+   if(!slides[next].complete)return;
+   if(slides[next].naturalWidth){
+    film.querySelector('.active').classList.remove('active');
+    slides[next].classList.add('active');
+   }
+   current=next;
+  },1650);
  }
- function show(step){
-  current=(current+step+slides.length)%slides.length;
-  slides.forEach((slide,i)=>{
-   slide.classList.toggle('active',i===current);
-   slide.setAttribute('aria-hidden',i!==current);
-  });
-  const number=n=>String(n).padStart(2,'0');
-  el('caption').innerHTML='<b>'+number(current+1)+' / '+number(slides.length)+'</b> '+slides[current].dataset.title;
+ function toggleFilm(){
+  paused=!paused;
+  film.setAttribute('aria-label',paused?'Resume research slideshow':'Pause research slideshow');
   schedule();
  }
- function play(on){
-  playing=on;
-  playback.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');
-  playback.querySelector('path').setAttribute('d',playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 3L21 12 6 21Z');
-  el('caption').setAttribute('aria-live',playing?'off':'polite');
+ film.addEventListener('click',toggleFilm);
+ film.addEventListener('keydown',e=>{
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();toggleFilm()}
+ });
+ function syncMotion(){
+  film.setAttribute('role',motion.matches?'img':'button');
+  film.tabIndex=motion.matches?-1:0;
+  film.setAttribute('aria-label',motion.matches?'Illustration of nanostructures':paused?'Resume research slideshow':'Pause research slideshow');
   schedule();
  }
- playback.hidden=false;
- playback.onclick=()=>play(!playing);
- el('next').onclick=()=>{play(false);show(1)};
- el('prev').onclick=()=>{play(false);show(-1)};
- motion.addEventListener('change',()=>play(false));
+ syncMotion();
+ motion.addEventListener('change',syncMotion);
  document.addEventListener('visibilitychange',schedule);
- play(playing);
- show(0);
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;schedule()}).observe(film);
+ schedule();
 }
 document.querySelectorAll('[data-search]').forEach(button=>button.onclick=()=>{
  query.value=query.value===button.dataset.search?'':button.dataset.search;
