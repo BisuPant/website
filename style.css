@@ -334,3 +334,13 @@ footer.dark .end:first-child a:first-child{margin-right:auto}
 .personal{gap:14px}
 }
 .fruitbp h2{text-wrap:balance}
+.themes{border-bottom:1px solid #d9e2ef}
+.themes h2{font-size:clamp(32px,3.4vw,54px);max-width:27ch;text-wrap:balance;margin:20px 0 42px}
+.themes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
+.themes-grid>div{display:flex;flex-direction:column;align-items:flex-start}
+.themes-grid svg{width:46px;height:46px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.themes-grid circle{fill:white;stroke:#db5318}
+.themes-grid h3{font-size:clamp(21px,2vw,28px);margin:18px 0 0}
+.themes-grid p{font-size:17px;line-height:1.65;margin:12px 0 22px}
+.themes-grid .link{margin-top:auto}
+@media(max-width:840px){.themes-grid{grid-template-columns:1fr;gap:38px}.themes-grid svg{width:38px;height:38px}}
