@@ -1,9 +1,59 @@
 const papers=[
  [
+  117,
+  "2026",
+  "Conversion of tandyr nan bread into hierarchically porous activated carbon for supercapacitor electrodes",
+  "Bishweshwar Pant, Raghava R. Kommalapati",
+  "10.1016/j.cartre.2026.100695",
+  "Carbon Trends"
+ ],
+ [
+  116,
+  "2026",
+  "True-nano in nano: Progress in functional bimodal electrospun nanofibrous membrane",
+  "Hem Raj Pant, Bishweshwar Pant, Hak Yong Kim, Cheol Sang Kim, Tanka Mukhiya, Deval Prasad Bhattarai, Prakash Chandra Lohani",
+  "10.1016/j.eurpolymj.2026.114966",
+  "European Polymer Journal"
+ ],
+ [
+  115,
+  "2026",
+  "Phosphate-rich municipal wastewater treatment using magnetite nanoparticles dispersed oakwood biochar-assisted pretreatment followed by air-gap membrane distillation",
+  "Prashan M. Rodrigo, Bishweshwar Pant, Sunith B. Madduri, Raghava R. Kommalapati",
+  "10.3389/frmst.2026.1918400",
+  "Frontiers in Membrane Science and Technology"
+ ],
+ [
+  114,
+  "2026",
+  "Electrospun polyacrylonitrile nanofibers with integrated internal/external Ag-ZnO particles for photocatalytic and antibacterial applications",
+  "Bishweshwar Pant, Raghava R. Kommalapati",
+  "10.1007/s00396-026-05682-x",
+  "Colloid and Polymer Science"
+ ],
+ [
+  113,
+  "2026",
+  "Ag2CO3-sensitized TiO2 nanofibers with enhanced photocatalytic activities for the degradation of organic pollutants in water",
+  "Bishweshwar Pant, Raghava R. Kommalapati",
+  "10.1016/j.chphi.2026.101056",
+  "Chemical Physics Impact"
+ ],
+ [
+  112,
+  "2026",
+  "Polyvinylpyrrolidone–Polycarbosilane Core–Shell Fibrous Membrane as an Advanced Material for Triboelectric Nanogenerators",
+  "Gunendra Prasad Ojha, Puran Pandey, Yun-Su Kuk, Bishweshwar Pant, Gun Woong Kang, Devi Prashad Ojha, Yong Wan Park, Mira Park",
+  "10.1021/acsami.5c24595",
+  "ACS Applied Materials &amp; Interfaces"
+ ],
+ [
   111,
   "2026",
-  "Sinki-Derived Activated Carbon for Dual Applications in Supercapacitors and Dye Removal, Chemical Physics Impact (Accepted, Feb-2026)",
-  "Bishweshwar Pant, Raghava R. Kommalapati"
+  "Sinki-derived activated carbon for dual applications in supercapacitors and dye removal",
+  "Bishweshwar Pant, Raghava R. Kommalapati",
+  "10.1016/j.chphi.2026.101029",
+  "Chemical Physics Impact"
  ],
  [
   110,
@@ -130,6 +180,14 @@ const papers=[
   "2023",
   "Silicon Carbide Nanostructures as Potential Carbide Material for Electrochemical Supercapacitors: A Review, Nanomaterials 2023, 13(1), 150",
   "Gunendra Prasad Ojha, Gun Woong Kang, Yun-Su Kuk, Ye Eun Hwang, Oh Hoon Kwon, Bishweshwar Pant, Jiwan Acharya, Yong Wan Park, Mira Park"
+ ],
+ [
+  118,
+  "2022",
+  "Electrospun Nanofibers for Drug Delivery Applications",
+  "Bishweshwar Pant, Mira Park",
+  "10.4018/978-1-7998-8251-0.ch002",
+  "Book chapter · Innovative Approaches for Nanobiotechnology in Healthcare Systems"
  ],
  [
   89,

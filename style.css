@@ -108,3 +108,10 @@ section,footer{padding:54px 0}
 footer .btn{margin-top:26px}
 }
 @media(min-width:761px) and (max-width:1150px){.hero:before{background:linear-gradient(90deg,#051320 0%,#051320dc 44%,transparent 78%)}} .link svg,details svg{vertical-align:middle}#more{margin-bottom:35px} .hero p{text-wrap:pretty}
+nav [aria-current]{color:var(--gold);text-decoration:underline;text-underline-offset:8px}
+.sub{background:linear-gradient(90deg,#061522 15%,#06152224),url(tube.webp) center 48%/cover;color:#e6c897;font-size:14px}
+.sub .wrap{padding:46px 0 56px}
+.sub h1{color:white;margin:16px 0 0;font-size:clamp(41px,6vw,86px)}
+.homeResearch{border-top:1px solid var(--line)}
+section:not(.dark) summary:after{color:var(--blue)}
+@media(max-width:760px){.sub{background-position:40% center}.sub h1{text-shadow:0 2px 10px #061522}}

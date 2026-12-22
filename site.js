@@ -14,28 +14,29 @@ function reveal(){
 }
 window.addEventListener('hashchange',reveal);
 reveal();
+if(query){
 for(const y of new Set(papers.map(p=>p[1]).sort().reverse()))year.add(new Option(y,y));
 let limit=5;
 function render(reset=true){
  if(reset)limit=5;
  const words=query.value.trim().toLowerCase().split(/\s+/);
- const list=papers.filter(([id,y,title,authors])=>(!year.value||y===year.value)&&words.every(w=>(title+' '+authors).toLowerCase().includes(w)));
- el('count').textContent=list.length?'Showing '+Math.min(limit,list.length)+' of '+list.length+' articles · February 2026 archive':'No matches. Try a shorter term or reset filters.';
+ const list=papers.filter(([id,y,title,authors,doi,journal])=>(!year.value||y===year.value)&&words.every(w=>([title,authors,doi,journal].join(' ')).toLowerCase().includes(w)));
+ el('count').textContent=list.length?'Showing '+Math.min(limit,list.length)+' of '+list.length+' publications':'No matches. Try a shorter term or reset filters.';
  el('more').hidden=limit>=list.length;
- el('results').replaceChildren(...list.slice(0,limit).map(([id,y,title,names])=>{
+ el('results').replaceChildren(...list.slice(0,limit).map(([id,y,title,names,doi,journal])=>{
  const a=document.createElement('a');
  a.className='cite';
  a.innerHTML='<span></span><div></div><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11"/></svg>';
- a.firstChild.textContent=y+(id===111?' · Accepted':'');
+ a.firstChild.textContent=y;
  const body=a.children[1];
  const heading=document.createElement('strong');
  heading.textContent=title;
  const authors=document.createElement('small');
- authors.textContent=names;
+ authors.textContent=journal?journal+" · "+names:names;
  body.append(heading,authors);
 
- a.href='https://scholar.google.com/scholar?q='+encodeURIComponent('Bishweshwar Pant '+title.split(/[.:]/)[0].slice(0,125));
- a.title='Find article on Google Scholar';
+ a.href=doi?'https://doi.org/'+doi:'https://scholar.google.com/scholar?q='+encodeURIComponent('Bishweshwar Pant '+title.split(/[.:]/)[0].slice(0,125));
+ a.title=doi?'Open publication':'Find article on Google Scholar';
  return a;
  }));
 }
@@ -45,10 +46,8 @@ function filter(term){
  query.value=term;year.value='';render();
 }
 el('clear').onclick=()=>{filter('');query.focus()};
-document.querySelectorAll('[data-term]').forEach(b=>b.onclick=()=>{
- filter(b.dataset.term);location.hash='publications';el('publications').scrollIntoView();
-});
-render();
+filter(new URLSearchParams(location.search).get('q')||'');
+}
 // Draw three conceptual materials studies, with deterministic geometry.
 document.querySelectorAll('canvas').forEach((canvas,k)=>{
  canvas.width=900;canvas.height=440;
@@ -96,3 +95,12 @@ document.querySelectorAll('canvas').forEach((canvas,k)=>{
  }
  }
 });
+// Keep bookmarks from the one-page site working.
+function followOldBookmark(){
+ if(!document.querySelector('.hero'))return;
+ const key=location.hash.slice(1);
+ if(key==='publications')location.replace('publications.html');
+ if(['about','impact','grant','patent'].includes(key))location.replace('profile.html#'+key);
+}
+followOldBookmark();
+window.addEventListener('hashchange',followOldBookmark);
