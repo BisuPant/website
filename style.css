@@ -334,7 +334,7 @@ footer.dark .end:first-child a:first-child{margin-right:auto}
 .personal{gap:14px}
 }
 .fruitbp h2{text-wrap:balance}
-.themes{border-bottom:1px solid #d9e2ef}
+.themes{border-top:1px solid #d9e2ef}
 .themes h2{font-size:clamp(32px,3.4vw,54px);max-width:27ch;text-wrap:balance;margin:20px 0 42px}
 .themes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
 .themes-grid>div{display:flex;flex-direction:column;align-items:flex-start}
