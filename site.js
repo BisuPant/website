@@ -129,23 +129,40 @@ if(el('journal')){
  el('journal').oninput=findJournal;
  findJournal();
 }
-if(el('visual')){
- const images=[
- ['nanostructures.webp','Nanostructures','nanofibers, a carbon nanotube, nanoparticles, nanospheres, and nanorods'],
- ['spinning.webp','Electrospinning','an electrospinning apparatus'],
- ['tube.webp','Gold nanoparticles','gold nanoparticles on a carbon nanotube']
- ];
- let current=0;
- function showPlate(offset){
-  current=(current+offset+images.length)%images.length;
-  const [path,name,alt]=images[current];
-  el('visual').src=path;
-  el('visual').alt='Illustration of '+alt;
-  el('visual').classList.toggle('inset',current!==0);
-  el('caption').innerHTML='<b>0'+(current+1)+' / 03</b> '+name;
+if(el('playback')){
+ const slides=[...document.querySelectorAll('.frames img')];
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const playback=el('playback');
+ let playing=!motion.matches, current=0, timer;
+ function schedule(){
+  clearTimeout(timer);
+  if(playing&&!document.hidden)timer=setTimeout(()=>show(1),5000);
  }
- el('next').onclick=()=>showPlate(1);
- el('prev').onclick=()=>showPlate(-1);
+ function show(step){
+  current=(current+step+slides.length)%slides.length;
+  slides.forEach((slide,i)=>{
+   slide.classList.toggle('active',i===current);
+   slide.setAttribute('aria-hidden',i!==current);
+  });
+  const number=n=>String(n).padStart(2,'0');
+  el('caption').innerHTML='<b>'+number(current+1)+' / '+number(slides.length)+'</b> '+slides[current].dataset.title;
+  schedule();
+ }
+ function play(on){
+  playing=on;
+  playback.setAttribute('aria-label',playing?'Pause slideshow':'Play slideshow');
+  playback.querySelector('path').setAttribute('d',playing?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 3L21 12 6 21Z');
+  el('caption').setAttribute('aria-live',playing?'off':'polite');
+  schedule();
+ }
+ playback.hidden=false;
+ playback.onclick=()=>play(!playing);
+ el('next').onclick=()=>{play(false);show(1)};
+ el('prev').onclick=()=>{play(false);show(-1)};
+ motion.addEventListener('change',()=>play(false));
+ document.addEventListener('visibilitychange',schedule);
+ play(playing);
+ show(0);
 }
 document.querySelectorAll('[data-search]').forEach(button=>button.onclick=()=>{
  query.value=query.value===button.dataset.search?'':button.dataset.search;

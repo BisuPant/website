@@ -18,7 +18,6 @@ nav a:hover,.dark a:hover{color:var(--gold)}
 nav a:last-child{border:1px solid #ffffff60;border-radius:5px;padding:8px 19px}
 #menu{display:none}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#061522}
-.hero img{position:absolute;right:0;top:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-2}
 .hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#051320 0%,#051320dd 24%,transparent 64%),linear-gradient(#06152255,transparent 20%,transparent 80%,#04132277);z-index:-1}
 .hero .wrap{padding:clamp(70px,6.4vw,108px) 0}
 h1,h2,h3,.num{font:normal 1em/1.09 Georgia,serif;letter-spacing:-.04em;margin:0}
@@ -89,7 +88,6 @@ nav.show{display:flex;flex-direction:column}
 @media(max-width:760px){
 header .flex{height:68px}.brand{font-size:20px}.brand svg{width:32px}
 .hero .wrap{padding:48px 0 57vw}
-.hero img{top:auto;bottom:0;width:130%;height:66vw;object-position:right center}
 .hero:before{background:linear-gradient(#061522 0%,#061522 calc(100% - 66vw),transparent calc(100% - 40vw))}
 h1{font-size:13.5vw;margin:19px 0}.hero p{max-width:100%}
 .label{font-size:10px;letter-spacing:1.7px}
@@ -163,8 +161,6 @@ h1 small{font-size:.59em;font-weight:600;letter-spacing:-.055em;color:var(--blue
 .actions{flex-wrap:wrap}
 .btn{font-weight:750}
 .plate{position:relative;align-self:stretch}
-.plate #visual{position:absolute;top:0;right:-14%;height:100%;width:114%;object-fit:contain;object-position:center center;mask-image:linear-gradient(to left,transparent,#000 9%,#000 96%,transparent)}
-.plate #visual.inset{top:8%;height:74%;right:0;width:100%;object-fit:cover;mask-image:none;border-radius:20px}
 .control{position:absolute;bottom:5%;right:0;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700}
 .control span{margin-right:8px;background:#ffffffde;padding:6px;border-radius:6px}
 .control b{color:var(--blue);margin-right:12px}
@@ -229,8 +225,6 @@ input:focus,select:focus{outline:2px solid var(--blue)}
  .hero p{max-width:100%;font-size:16px}
  .actions{gap:18px}.actions .btn{padding:13px;gap:8px}
  .plate{height:min(94vw,460px)}
- .plate #visual{width:110%;height:91%;right:-5%;object-position:center}
- .plate #visual.inset{top:6%;height:75%}
  .control{bottom:3%;left:0;right:0;justify-content:center}
  .stats .wrap{padding:24px 0}.stats a{font-size:11px;gap:9px}
  .num{font-size:26px}
@@ -252,7 +246,6 @@ section{padding-bottom:var(--space)}
 .inner h1{font-size:clamp(36px,4.95vw,70px);margin:19px 0;line-height:1.1}
 .inner p{margin:0}
 .inner img{display:block;justify-self:center;width:100%;height:clamp(280px,25vw,360px);object-fit:contain}
-.plate #visual:not(.inset){height:89%;width:100%;top:0;right:0;mask-image:none;object-fit:contain}
 .control{bottom:4%;left:0;justify-content:center}
 .jump{background:#f1f5ff;border-block:1px solid var(--line)}
 .jump .wrap{display:flex;gap:12px clamp(20px,3vw,48px);flex-wrap:wrap;padding:21px 0;font-size:14px;font-weight:750;color:#183467}
@@ -273,7 +266,6 @@ section{padding-bottom:var(--space)}
  .inner h1{font-size:clamp(30px,8.4vw,48px);margin:14px 0}
  .inner img{height:clamp(185px,53vw,245px);margin:5px auto}
  .jump .wrap{padding:15px 0;gap:10px 18px;font-size:13px}
- .plate #visual:not(.inset){height:85%}
  .control{bottom:2%}
 }
 @media(max-width:760px){
@@ -299,3 +291,25 @@ footer .btn{flex-shrink:0}
 .inner .portrait img{height:clamp(145px,43vw,198px)}
 }
 @media(min-width:761px){.inner .wrap{min-height:clamp(280px,25vw,360px)}}
+/* Research gallery */
+.plate{align-self:center;height:auto;padding:32px 0}
+.frames{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.32;border-radius:18px;background:white}
+.frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 0s .85s;z-index:0}
+.frames img:first-child{object-fit:contain}
+.frames img[src="tube.webp"]{object-position:90% center}
+.frames img.active{opacity:1;z-index:1;transition:opacity .85s ease-in-out}
+.control{position:static;margin-top:18px;justify-content:flex-end;gap:8px}
+.control span{margin:0 auto 0 0;padding:0;line-height:1.4;font-size:14px}
+.control b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.control button{flex-shrink:0}
+#playback svg{width:16px}
+@media(max-width:960px){
+ .control span{font-size:13px;text-align:left}
+ .control b{display:block;font-size:11px;margin:0 0 3px}
+ .control{gap:5px;margin-top:12px}
+}
+@media(max-width:760px){
+ .plate{padding:26px 0;max-width:510px;margin:auto}
+ .frames{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){.frames img,.frames img.active{transition:none}}
