@@ -309,3 +309,28 @@ footer.dark:has(>.end:first-child){padding:0}
 footer.dark .end:first-child{margin:0 auto;border:0;display:flex;flex-wrap:wrap;gap:18px 30px;padding:36px 0}
 footer.dark .end:first-child a{margin:0;width:auto}
 footer.dark .end:first-child a:first-child{margin-right:auto}
+
+/* Homepage biography, paper and editorial work */
+.pathbp,.fruitbp,.editorbp .split{grid-template-columns:repeat(2,minmax(0,1fr));gap:8%}
+.pathbp h2,.fruitbp h2,.editorbp h2{font-size:clamp(32px,3.4vw,54px);margin:20px 0}
+.personal{display:flex;align-items:center;gap:22px}
+.personal img{width:clamp(86px,8vw,122px);aspect-ratio:1;object-fit:cover;border-radius:50%}
+.personal p{margin:0}
+.milestones ol,.editorbp ul{padding:0;list-style:none;margin:24px 0}
+.milestones li{position:relative;padding:0 0 24px 76px;font-size:16px;line-height:1.6;color:#465971}
+.milestones li:last-child{padding-bottom:0}
+.milestones time{position:absolute;left:0;color:var(--blue);font-weight:700}
+.milestones b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+.fruitbp{align-items:center}
+.fruitbp figure img{background:white;padding:4%}
+.fruitbp figcaption{font-size:13px;line-height:1.6}
+.editorbp{background:#eef4ff}
+.editorbp li{padding:16px 0;border-top:1px solid #c9d6eb;color:var(--ink);font-weight:650;font-size:19px;line-height:1.45}
+.editorbp small{display:block;color:#4d6078;font-size:14px;font-weight:500;margin-bottom:6px}
+.editorbp ul{margin-bottom:0}
+@media(max-width:840px){
+.pathbp,.fruitbp,.editorbp .split{grid-template-columns:1fr;gap:42px}
+.milestones li{padding-left:55px}
+.personal{gap:14px}
+}
+.fruitbp h2{text-wrap:balance}
