@@ -355,3 +355,4 @@ footer.dark .end:first-child a:first-child{margin-right:auto}
 .issue-feature span{font:700 14px Manrope,sans-serif;color:var(--blue)}
 .issue-feature span:first-child{letter-spacing:1.6px;text-transform:uppercase;font-size:12px}
 .issue-feature:hover strong{color:var(--blue)}
+.pubintro .wrap{display:block;min-height:0}.pubintro .intro{padding:clamp(32px,5vw,62px) 0}.pubintro .intro p{min-height:0;max-width:65ch}
