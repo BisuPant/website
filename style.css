@@ -284,8 +284,7 @@ footer .btn{flex-shrink:0}
 .plate{align-self:center;height:auto;padding:32px 0}
 .frames{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.32;border-radius:18px;background:white}
 .frames img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 0s .36s;z-index:0}
-.frames img:first-child,.frames img[src="sem.webp"]{object-fit:contain}
-.frames img[src="tube.webp"]{object-position:90% center}
+.frames img{object-fit:contain;background:#08182a}
 .frames img.active{opacity:1;z-index:1;transition:opacity .36s ease-in-out}
 @media(max-width:960px){
 }
