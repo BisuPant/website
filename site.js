@@ -16,9 +16,21 @@ window.addEventListener('hashchange',reveal);
 reveal();
 if(query){
 for(const y of new Set(papers.map(p=>p[1]).sort().reverse()))year.add(new Option(y,y));
+const counts={};
+for(const [,y] of papers)counts[y]=(counts[y]||0)+1;
+for(const [y,n] of Object.entries(counts)){
+ const bar=document.createElement('button');
+ bar.value=y;
+ bar.setAttribute('aria-label',y+' · '+n+' publications');
+ bar.innerHTML=n+'<i style="height:'+Math.round(110*n/Math.max(...Object.values(counts)))+'px"></i>'+y;
+ bar.onclick=()=>{query.value='';year.value=year.value===y?'':y;render()};
+ el('chart').append(bar);
+}
+el('chart').scrollLeft=el('chart').scrollWidth;
 let limit=5;
 function render(reset=true){
  if(reset)limit=5;
+ for(const bar of el('chart').children)bar.setAttribute('aria-pressed',bar.value===year.value);
  const words=query.value.trim().toLowerCase().split(/\s+/);
  const list=papers.filter(([id,y,title,authors,doi,journal])=>(!year.value||y===year.value)&&words.every(w=>([title,authors,doi,journal].join(' ')).toLowerCase().includes(w)));
  el('count').textContent=list.length?'Showing '+Math.min(limit,list.length)+' of '+list.length+' publications':'No matches. Try a shorter term or reset filters.';
@@ -104,3 +116,13 @@ function followOldBookmark(){
 }
 followOldBookmark();
 window.addEventListener('hashchange',followOldBookmark);
+if(el('journal')){
+ const rows=[...document.querySelectorAll('.journals li')];
+ function findJournal(){
+  const word=el('journal').value.trim().toLowerCase();
+  for(const row of rows)row.hidden=!row.textContent.toLowerCase().includes(word);
+  el('total').textContent=rows.filter(r=>!r.hidden).length+' journals';
+ }
+ el('journal').oninput=findJournal;
+ findJournal();
+}
