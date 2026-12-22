@@ -297,3 +297,15 @@ footer .btn{flex-shrink:0}
 .credits summary{font:600 13px Manrope,sans-serif;color:#c4d3df}
 .credits p{max-width:85ch}
 .frames{cursor:pointer}
+
+.highlights{align-items:start}
+.highlights h2{font-size:clamp(32px,3.3vw,52px);margin:24px 0 16px}
+.highlights .link{margin-top:26px}
+.paperlink{display:block;position:relative;padding:21px 36px 21px 0;border-bottom:1px solid #d7dfeb;color:var(--ink);font:650 clamp(18px,1.45vw,23px)/1.38 Manrope,sans-serif}
+.paperlink small{display:block;color:#506178;font:500 14px/1.5 Manrope,sans-serif;margin-bottom:7px}
+.paperlink:after{content:"↗︎";font-family:Arial,sans-serif;position:absolute;right:2px;top:45%;color:var(--blue)}
+.paperlink:hover{color:var(--blue)}
+footer.dark:has(>.end:first-child){padding:0}
+footer.dark .end:first-child{margin:0 auto;border:0;display:flex;flex-wrap:wrap;gap:18px 30px;padding:36px 0}
+footer.dark .end:first-child a{margin:0;width:auto}
+footer.dark .end:first-child a:first-child{margin-right:auto}
