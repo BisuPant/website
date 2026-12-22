@@ -59,7 +59,9 @@ function filter(term){
  query.value=term;year.value='';render();
 }
 el('clear').onclick=()=>{filter('');query.focus()};
-filter(new URLSearchParams(location.search).get('q')||'');
+const topic=new URLSearchParams(location.search).get('q');
+filter(topic||'');
+if(topic&&!location.hash)el('filters').scrollIntoView();
 }
 // Draw three conceptual materials studies, with deterministic geometry.
 document.querySelectorAll('canvas').forEach((canvas,k)=>{
@@ -129,7 +131,7 @@ if(el('journal')){
 }
 if(el('visual')){
  const images=[
- ['lattice.webp','Carbon nanotube','a carbon nanotube lattice'],
+ ['nanostructures.webp','Nanostructures','nanofibers, a carbon nanotube, nanoparticles, nanospheres, and nanorods'],
  ['spinning.webp','Electrospinning','an electrospinning apparatus'],
  ['tube.webp','Gold nanoparticles','gold nanoparticles on a carbon nanotube']
  ];
