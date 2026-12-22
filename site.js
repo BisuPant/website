@@ -30,6 +30,7 @@ el('chart').scrollLeft=el('chart').scrollWidth;
 let limit=5;
 function render(reset=true){
  if(reset)limit=5;
+ for(const button of document.querySelectorAll("[data-search]"))button.setAttribute("aria-pressed",query.value===button.dataset.search);
  for(const bar of el('chart').children)bar.setAttribute('aria-pressed',bar.value===year.value);
  const words=query.value.trim().toLowerCase().split(/\s+/);
  const list=papers.filter(([id,y,title,authors,doi,journal])=>(!year.value||y===year.value)&&words.every(w=>([title,authors,doi,journal].join(' ')).toLowerCase().includes(w)));
@@ -126,3 +127,26 @@ if(el('journal')){
  el('journal').oninput=findJournal;
  findJournal();
 }
+if(el('visual')){
+ const images=[
+ ['lattice.webp','Carbon nanotube','a carbon nanotube lattice'],
+ ['spinning.webp','Electrospinning','an electrospinning apparatus'],
+ ['tube.webp','Gold nanoparticles','gold nanoparticles on a carbon nanotube']
+ ];
+ let current=0;
+ function showPlate(offset){
+  current=(current+offset+images.length)%images.length;
+  const [path,name,alt]=images[current];
+  el('visual').src=path;
+  el('visual').alt='Illustration of '+alt;
+  el('visual').classList.toggle('inset',current!==0);
+  el('caption').innerHTML='<b>0'+(current+1)+' / 03</b> '+name;
+ }
+ el('next').onclick=()=>showPlate(1);
+ el('prev').onclick=()=>showPlate(-1);
+}
+document.querySelectorAll('[data-search]').forEach(button=>button.onclick=()=>{
+ query.value=query.value===button.dataset.search?'':button.dataset.search;
+ query.dispatchEvent(new Event('input'));
+ el('count').scrollIntoView({block:'nearest'});
+});
